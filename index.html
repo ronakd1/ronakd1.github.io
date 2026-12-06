@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ronak Dhamsania</title>
 <script>
-  if (localStorage.getItem("theme") === "grey") {
+  if (localStorage.getItem("theme") !== "light") {
     document.documentElement.classList.add("grey-mode");
   }
 </script>
@@ -143,6 +143,39 @@
     text-underline-position: from-font;
   }
 
+  .hover-trigger {
+    cursor: default;
+    border-bottom: 1px dotted var(--muted);
+  }
+
+  .hover-preview {
+    position: fixed;
+    z-index: 50;
+    width: 200px;
+    height: 150px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--muted);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    background: var(--bg);
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+  }
+
+  .hover-preview.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .hover-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   /* Shared section structure */
 
   .current-work,
@@ -220,12 +253,12 @@
     <section class="intro">
       <div class="intro-header">
       <div class="social-links">
-        <a class="social-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <a class="social-icon" href="https://github.com/ronakd1" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 0C5.37 0 0 5.37 0 12C0 17.31 3.435 21.795 8.205 23.385C8.805 23.49 9.03 23.13 9.03 22.815C9.03 22.53 9.015 21.585 9.015 20.58C6 21.135 5.22 19.845 4.98 19.17C4.845 18.825 4.26 17.76 3.75 17.475C3.33 17.25 2.73 16.695 3.735 16.68C4.68 16.665 5.355 17.55 5.58 17.91C6.66 19.725 8.385 19.215 9.075 18.9C9.18 18.12 9.495 17.595 9.84 17.295C7.17 16.995 4.38 15.96 4.38 11.37C4.38 10.065 4.845 8.985 5.61 8.145C5.49 7.845 5.07 6.615 5.73 4.965C5.73 4.965 6.735 4.65 9.03 6.195C9.99 5.925 11.01 5.79 12.03 5.79C13.05 5.79 14.07 5.925 15.03 6.195C17.325 4.635 18.33 4.965 18.33 4.965C18.99 6.615 18.57 7.845 18.45 8.145C19.215 8.985 19.68 10.05 19.68 11.37C19.68 15.975 16.875 16.995 14.205 17.295C14.64 17.67 15.015 18.39 15.015 19.515C15.015 21.12 15 22.41 15 22.815C15 23.13 15.225 23.505 15.825 23.385C18.2076 22.5814 20.278 21.0505 21.7446 19.008C23.2112 16.9656 24 14.5145 24 12C24 5.37 18.63 0 12 0Z" fill="currentColor"/>
           </svg>
         </a>
-        <a class="social-icon" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <a class="social-icon" href="https://www.linkedin.com/in/ronak-dhamsania" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0 1.719C0 0.7695 0.789 0 1.7625 0H22.2375C23.211 0 24 0.7695 24 1.719V22.281C24 23.2305 23.211 24 22.2375 24H1.7625C0.789 24 0 23.2305 0 22.281V1.719ZM7.4145 20.091V9.2535H3.813V20.091H7.4145ZM5.6145 7.773C6.87 7.773 7.6515 6.942 7.6515 5.901C7.629 4.8375 6.8715 4.029 5.6385 4.029C4.4055 4.029 3.6 4.839 3.6 5.901C3.6 6.942 4.3815 7.773 5.5905 7.773H5.6145ZM12.9765 20.091V14.0385C12.9765 13.7145 13.0005 13.3905 13.0965 13.1595C13.356 12.513 13.9485 11.8425 14.9445 11.8425C16.248 11.8425 16.7685 12.8355 16.7685 14.2935V20.091H20.37V13.875C20.37 10.545 18.594 8.997 16.224 8.997C14.313 8.997 13.4565 10.047 12.9765 10.7865V10.824H12.9525L12.9765 10.7865V9.2535H9.3765C9.4215 10.2705 9.3765 20.091 9.3765 20.091H12.9765Z" fill="currentColor"/>
           </svg>
@@ -237,7 +270,7 @@
         </a>
       </div>
 
-      <h1 class="name">ronak dhamsania</h1>
+      <h1 class="name"><span class="hover-trigger" data-images="photos/gt-mascot.jpg">ronak dhamsania</span></h1>
       </div>
 
       <p class="about">
@@ -250,7 +283,11 @@
       <p class="approach">
         I like understanding how things work, then building what comes next. From secure software to
         autonomous systems and connected devices, I&rsquo;m drawn to problems that cross boundaries.
-        If I&rsquo;m not solving problems, I&rsquo;m probably doing side quests, playing Geometry Dash, or 5 stacking Valorant with my friends.
+        If I&rsquo;m not solving problems, I&rsquo;m probably doing
+        <span class="hover-trigger" data-images="photos/six-flags.jpg,photos/night-street.jpg,photos/field-friends.jpg">side quests</span>,
+        playing Geometry Dash, or 5 stacking
+        <span class="hover-trigger" data-images="photos/valorant-squad.jpg">Valorant</span>
+        with my friends.
       </p>
 
       <p class="approach">
@@ -292,6 +329,75 @@
     </section>
 
   </main>
+
+  <div class="hover-preview" id="hover-preview">
+    <img id="hover-preview-img" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      var preview = document.getElementById("hover-preview");
+      var previewImg = document.getElementById("hover-preview-img");
+      var triggers = document.querySelectorAll(".hover-trigger");
+      var cycleTimer = null;
+
+      function position(trigger) {
+        var rects = trigger.getClientRects();
+        var rect = rects.length ? rects[0] : trigger.getBoundingClientRect();
+        var pw = preview.offsetWidth || 200;
+        var ph = preview.offsetHeight || 150;
+        var left = rect.left + rect.width / 2 - pw / 2;
+        left = Math.max(10, Math.min(left, window.innerWidth - pw - 10));
+        var top = rect.top - ph - 12;
+        if (top < 10) {
+          top = rect.bottom + 12;
+        }
+        preview.style.left = left + "px";
+        preview.style.top = top + "px";
+      }
+
+      triggers.forEach(function (trigger) {
+        var images = trigger.dataset.images.split(",").map(function (s) {
+          return s.trim();
+        });
+        var index = 0;
+
+        function showCurrent() {
+          previewImg.src = images[index];
+          position(trigger);
+        }
+
+        trigger.addEventListener("mouseenter", function () {
+          clearInterval(cycleTimer);
+          cycleTimer = null;
+          index = 0;
+          showCurrent();
+          preview.classList.add("visible");
+          if (images.length > 1) {
+            cycleTimer = setInterval(function () {
+              index = (index + 1) % images.length;
+              showCurrent();
+            }, 1800);
+          }
+        });
+
+        trigger.addEventListener("mouseleave", function () {
+          clearInterval(cycleTimer);
+          cycleTimer = null;
+          preview.classList.remove("visible");
+          index = 0;
+        });
+      });
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          preview.classList.remove("visible");
+        },
+        { passive: true }
+      );
+    })();
+  </script>
 
   <script>
     var toggleBtn = document.getElementById("theme-toggle");
