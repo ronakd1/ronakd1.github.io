@@ -1,347 +1,248 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ronak Dhamsania · CS @ Georgia Tech</title>
-<meta name="description" content="Portfolio of Ronak Dhamsania, CS student at Georgia Tech working on security, infrastructure and autonomous driving.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ronak Dhamsania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #F7F5F0;
-    --fg: #111111;
-    --muted: #3D3D3D;
-    --soft: #555555;
-    --chip: #F0EDE4;
-    --card: #FFFFFF;
-    --accent: #FFD23F;
-    --link: #1F4FE0;
-    --link-hover: #0B2E99;
-    --term-bg: #0D110D;
-    --term-fg: #D7E3D7;
-    --term-green: #7CFF9B;
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
-    --display: 'Space Grotesk', system-ui, sans-serif;
+    --bg: #f7f1e6;
+    --ink: #342a24;
+    --body: #514135;
+    --accent: #945337;
+    --muted: #8a7766;
   }
 
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  * {
+    box-sizing: border-box;
+  }
+
   body {
     margin: 0;
-    min-height: 100vh;
     background: var(--bg);
-    color: var(--fg);
-    font-family: Inter, system-ui, sans-serif;
-    transition: background .3s ease, color .3s ease;
-  }
-  body.term { background: var(--term-bg); color: var(--term-fg); }
-
-  a { color: var(--link); }
-  a:hover { color: var(--link-hover); }
-  button { cursor: pointer; font: inherit; }
-
-  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; }
-
-  /* ---------- nav ---------- */
-  nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-  .logo { font-family: var(--mono); font-weight: 600; font-size: 15px; }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .nav-links a { font-size: 15px; padding: 12px 10px; color: inherit; text-decoration: none; }
-  .nav-links a:hover { text-decoration: underline; }
-  .mode-btn {
-    min-height: 44px; padding: 0 16px;
-    border: 2px solid currentColor; border-radius: 999px;
-    background: transparent; color: inherit;
-    font-family: var(--mono); font-size: 14px; font-weight: 600;
+    color: var(--body);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
-  /* ---------- hero ---------- */
-  header { padding: 96px 0 64px; display: flex; flex-direction: column; gap: 24px; }
-  .pill {
-    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 14px; border-radius: 999px;
-    background: var(--accent); color: #111; font-size: 14px; font-weight: 600;
+  .portfolio {
+    max-width: 1032px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    padding: 76px 24px 92px;
   }
-  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #111; }
-  h1 {
-    margin: 0; font-family: var(--display); font-weight: 700;
-    font-size: clamp(44px, 8vw, 88px); line-height: 1; letter-spacing: -0.03em;
+
+  /* Intro */
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
   }
-  .lede { margin: 0; max-width: 620px; font-size: 20px; line-height: 1.5; color: var(--muted); }
-  .fact-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .fact-btn {
-    min-height: 48px; padding: 0 20px;
-    border: 2px solid #111; border-radius: 12px;
-    background: #111; color: var(--bg);
-    font-weight: 600; font-size: 15px;
-    display: inline-flex; align-items: center; gap: 10px;
-    transition: transform .18s ease;
+
+  .social-links {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
   }
-  .fact-btn:hover { transform: rotate(-2deg) translateY(-3px); }
-  .fact-btn.spin svg { animation: roll .4s ease; }
-  @keyframes roll { to { transform: rotate(360deg); } }
-  .fact { font-family: var(--mono); font-size: 14px; color: var(--muted); }
 
-  /* ---------- tabs + cards ---------- */
-  #work { display: flex; flex-direction: column; gap: 24px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tab {
-    min-height: 44px; padding: 0 18px;
-    border: 2px solid #111; border-radius: 999px;
-    background: transparent; color: #111;
-    font-weight: 600; font-size: 15px;
+  .social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    line-height: 0;
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
   }
-  .tab[aria-selected="true"] { background: #111; color: var(--bg); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-  .panel[hidden] { display: none; }
-
-  .card {
-    background: var(--card); border: 2px solid #111; border-radius: 16px;
-    padding: 24px; display: flex; flex-direction: column; gap: 12px;
-    transition: transform .18s ease, box-shadow .18s ease;
+  .social-icon:hover,
+  .social-icon:focus-visible {
+    opacity: 1;
   }
-  .card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 #111; }
-  .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-  .card h3 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; }
-  .meta { font-family: var(--mono); font-size: 13px; color: var(--soft); white-space: nowrap; }
-  .role { margin: -6px 0 0; font-size: 14px; font-weight: 600; color: var(--fg); }
-  .card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .tag { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: #111; }
-  .card a { font-weight: 600; font-size: 15px; padding-top: 4px; }
 
-  /* progress bar for the GD card */
-  .bar { height: 10px; border-radius: 999px; background: var(--chip); overflow: hidden; border: 2px solid #111; }
-  .bar span { display: block; height: 100%; width: 24%; background: var(--accent); }
-
-  /* ---------- contact ---------- */
-  footer {
-    margin-top: 96px; padding: 40px; border-radius: 24px;
-    background: #111; color: var(--bg);
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+  .social-icon svg {
+    display: block;
+    width: 24px;
+    height: 24px;
   }
-  footer h2 { margin: 0 0 8px; font-family: var(--display); font-size: 36px; font-weight: 700; }
-  footer p { margin: 0; font-size: 16px; color: #C9C6BD; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px;
-    border-radius: 12px; border: 2px solid var(--bg); color: var(--bg);
-    font-weight: 600; text-decoration: none;
+
+  .name {
+    margin: 0;
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
   }
-  .btn:hover { color: #111; background: var(--bg); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #111; }
-  .btn.primary:hover { filter: brightness(1.05); }
 
-  /* ---------- terminal mode ---------- */
-  .terminal { display: none; margin-top: 48px; border: 1px solid #2E3A2E; border-radius: 16px; overflow: hidden; font-family: var(--mono); }
-  body.term .terminal { display: block; }
-  body.term .normal { display: none; }
-  .term-bar { display: flex; gap: 8px; padding: 14px 16px; background: #141A14; border-bottom: 1px solid #2E3A2E; }
-  .term-bar span { width: 12px; height: 12px; border-radius: 50%; }
-  .term-body { padding: 24px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; overflow-x: auto; }
-  .term-body .cmd { color: var(--term-green); margin-top: 10px; }
-  .term-body .cmd:first-child { margin-top: 0; }
-  .term-body .out { color: var(--term-fg); white-space: pre; }
-  .prompt { color: var(--term-green); }
-  .blink { animation: bl 1s steps(1) infinite; }
-  @keyframes bl { 50% { opacity: 0; } }
+  .about,
+  .approach {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.7;
+  }
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
+  .highlight {
+    color: var(--accent);
+  }
+
+  /* Shared section structure */
+
+  .current-work,
+  .previous-experience {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    font-size: 26px;
+  }
+
+  .section-heading {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .project-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .project-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .project-list .bullet {
+    flex-shrink: 0;
+    width: 16px;
+    color: var(--accent);
+    line-height: 1.7;
+  }
+
+  .project-list p {
+    margin: 0;
+    flex: 1;
+    line-height: 1.7;
+  }
+
+  .project-list a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-underline-position: from-font;
+  }
+
+  /* Closing note */
+
+  .closing-note p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* Responsive */
+
+  @media (max-width: 720px) {
+    .portfolio {
+      padding: 48px 20px 64px;
+      gap: 44px;
+    }
+
+    .name {
+      font-size: 38px;
+    }
+
+    .about,
+    .approach,
+    .current-work,
+    .previous-experience {
+      font-size: 19px;
+    }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <nav>
-    <span class="logo">~/ronak</span>
-    <div class="nav-links">
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-      <button class="mode-btn" id="modeBtn" aria-pressed="false">&gt;_ terminal mode</button>
-    </div>
-  </nav>
-
-  <!-- ================= NORMAL MODE ================= -->
-  <main class="normal">
-    <header>
-      <span class="pill"><span class="dot"></span>Open to [Summer 2027] internships</span>
-      <h1>hi, i'm Ronak.</h1>
-      <p class="lede">CS @ Georgia Tech. I work on security, infrastructure and autonomous driving, from digital forensics to self-driving race cars.</p>
-      <div class="fact-row">
-        <button class="fact-btn" id="factBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>
-          Roll a fun fact
-        </button>
-        <span class="fact" id="fact" aria-live="polite">click the dice →</span>
-      </div>
-    </header>
-
-    <section id="work">
-      <div class="tabs" role="tablist" aria-label="Portfolio sections">
-        <button class="tab" role="tab" aria-selected="true"  aria-controls="p-projects"   id="t-projects">Projects</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-experience" id="t-experience">Experience</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-certs"      id="t-certs">Certs</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="p-offhours"   id="t-offhours">Off-hours</button>
+  <main class="portfolio">
+    <section class="intro">
+      <div class="social-links">
+        <a class="social-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0C5.37 0 0 5.37 0 12C0 17.31 3.435 21.795 8.205 23.385C8.805 23.49 9.03 23.13 9.03 22.815C9.03 22.53 9.015 21.585 9.015 20.58C6 21.135 5.22 19.845 4.98 19.17C4.845 18.825 4.26 17.76 3.75 17.475C3.33 17.25 2.73 16.695 3.735 16.68C4.68 16.665 5.355 17.55 5.58 17.91C6.66 19.725 8.385 19.215 9.075 18.9C9.18 18.12 9.495 17.595 9.84 17.295C7.17 16.995 4.38 15.96 4.38 11.37C4.38 10.065 4.845 8.985 5.61 8.145C5.49 7.845 5.07 6.615 5.73 4.965C5.73 4.965 6.735 4.65 9.03 6.195C9.99 5.925 11.01 5.79 12.03 5.79C13.05 5.79 14.07 5.925 15.03 6.195C17.325 4.635 18.33 4.965 18.33 4.965C18.99 6.615 18.57 7.845 18.45 8.145C19.215 8.985 19.68 10.05 19.68 11.37C19.68 15.975 16.875 16.995 14.205 17.295C14.64 17.67 15.015 18.39 15.015 19.515C15.015 21.12 15 22.41 15 22.815C15 23.13 15.225 23.505 15.825 23.385C18.2076 22.5814 20.278 21.0505 21.7446 19.008C23.2112 16.9656 24 14.5145 24 12C24 5.37 18.63 0 12 0Z" fill="#945337"/>
+          </svg>
+        </a>
+        <a class="social-icon" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 1.719C0 0.7695 0.789 0 1.7625 0H22.2375C23.211 0 24 0.7695 24 1.719V22.281C24 23.2305 23.211 24 22.2375 24H1.7625C0.789 24 0 23.2305 0 22.281V1.719ZM7.4145 20.091V9.2535H3.813V20.091H7.4145ZM5.6145 7.773C6.87 7.773 7.6515 6.942 7.6515 5.901C7.629 4.8375 6.8715 4.029 5.6385 4.029C4.4055 4.029 3.6 4.839 3.6 5.901C3.6 6.942 4.3815 7.773 5.5905 7.773H5.6145ZM12.9765 20.091V14.0385C12.9765 13.7145 13.0005 13.3905 13.0965 13.1595C13.356 12.513 13.9485 11.8425 14.9445 11.8425C16.248 11.8425 16.7685 12.8355 16.7685 14.2935V20.091H20.37V13.875C20.37 10.545 18.594 8.997 16.224 8.997C14.313 8.997 13.4565 10.047 12.9765 10.7865V10.824H12.9525L12.9765 10.7865V9.2535H9.3765C9.4215 10.2705 9.3765 20.091 9.3765 20.091H12.9765Z" fill="#945337"/>
+          </svg>
+        </a>
+        <a class="social-icon" href="mailto:you@example.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 6C0 5.20435 0.316071 4.44129 0.87868 3.87868C1.44129 3.31607 2.20435 3 3 3H21C21.7956 3 22.5587 3.31607 23.1213 3.87868C23.6839 4.44129 24 5.20435 24 6V18C24 18.7956 23.6839 19.5587 23.1213 20.1213C22.5587 20.6839 21.7956 21 21 21H3C2.20435 21 1.44129 20.6839 0.87868 20.1213C0.316071 19.5587 0 18.7956 0 18V6ZM3 4.5C2.60218 4.5 2.22064 4.65804 1.93934 4.93934C1.65804 5.22064 1.5 5.60218 1.5 6V6.3255L12 12.6255L22.5 6.3255V6C22.5 5.60218 22.342 5.22064 22.0607 4.93934C21.7794 4.65804 21.3978 4.5 21 4.5H3ZM22.5 8.0745L15.438 12.312L22.5 16.6575V8.0745ZM22.449 18.3885L13.989 13.182L12 14.3745L10.011 13.182L1.551 18.387C1.63624 18.7062 1.82447 18.9883 2.08648 19.1896C2.34849 19.3908 2.66962 19.5 3 19.5H21C21.3302 19.5 21.6512 19.3911 21.9131 19.1902C22.1751 18.9892 22.3635 18.7074 22.449 18.3885ZM1.5 16.6575L8.562 12.312L1.5 8.0745V16.6575Z" fill="#945337"/>
+          </svg>
+        </a>
       </div>
 
-      <!-- Projects -->
-      <div class="panel grid" id="p-projects" role="tabpanel" aria-labelledby="t-projects">
-        <article class="card">
-          <div class="card-top"><h3>Specter</h3><span class="meta">[2026]</span></div>
-          <p class="role">Threat intelligence platform</p>
-          <p>A threat intelligence platform with a FastAPI backend, PostgreSQL storage, background jobs on Celery and Redis, and JWT auth with role-based access control.</p>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Celery/Redis</span><span class="tag">JWT/RBAC</span></div>
-          <a href="#">Source →</a>
-        </article>
-        <article class="card">
-          <div class="card-top"><h3>Nomi</h3><span class="meta">[2026]</span></div>
-          <p class="role">Platform team</p>
-          <p>Our platform team owned Nomi's backend, infrastructure and databases.</p>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Hugging Face</span><span class="tag">CI/CD</span></div>
-          <a href="#">Learn more →</a>
-        </article>
-      </div>
+      <h1 class="name">Ronak Dhamsania</h1>
 
-      <!-- Experience -->
-      <div class="panel grid" id="p-experience" role="tabpanel" aria-labelledby="t-experience" hidden>
-        <article class="card">
-          <div class="card-top"><h3>ManTech</h3><span class="meta">Jun–Sep 2026</span></div>
-          <p class="role">Digital Forensics</p>
-          <p>Reverse engineering for digital forensics.</p>
-          <div class="tags"><span class="tag">Reverse engineering</span><span class="tag">Digital forensics</span></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><h3>HyTech Racing</h3><span class="meta">Sep 2026–now</span></div>
-          <p class="role">Software Engineer · Georgia Tech</p>
-          <p>Software for autonomous driving and the team's infrastructure.</p>
-          <div class="tags"><span class="tag">Autonomous driving</span><span class="tag">Infrastructure</span></div>
-        </article>
-      </div>
+      <p class="about">
+        I&rsquo;m a computer science major interested in
+        <span class="highlight">cybersecurity</span>,
+        <span class="highlight">AI</span>, and
+        <span class="highlight">embedded systems</span>.
+      </p>
 
-      <!-- Certs -->
-      <div class="panel grid" id="p-certs" role="tabpanel" aria-labelledby="t-certs" hidden>
-        <article class="card">
-          <div class="card-top"><h3>CCNA</h3><span class="meta">Cisco</span></div>
-          <p>Cisco Certified Network Associate</p>
-          <div class="tags"><span class="tag">Networking</span></div>
-          <a href="#">Verify →</a>
-        </article>
-        <article class="card">
-          <div class="card-top"><h3>Security+</h3><span class="meta">CompTIA</span></div>
-          <p>CompTIA Security+</p>
-          <div class="tags"><span class="tag">Security</span></div>
-          <a href="#">Verify →</a>
-        </article>
-        <article class="card">
-          <div class="card-top"><h3>Network+</h3><span class="meta">CompTIA</span></div>
-          <p>CompTIA Network+</p>
-          <div class="tags"><span class="tag">Networking</span></div>
-          <a href="#">Verify →</a>
-        </article>
-      </div>
-
-      <!-- Off-hours -->
-      <div class="panel grid" id="p-offhours" role="tabpanel" aria-labelledby="t-offhours" hidden>
-        <article class="card">
-          <div class="card-top"><h3>Geometry Dash</h3><span class="meta">in progress</span></div>
-          <p class="role">Currently beating: Bloodbath</p>
-          <div class="bar" role="img" aria-label="Bloodbath progress: 24 percent"><span></span></div>
-          <p>Best run: 24%. The other 76% is a work in progress.</p>
-        </article>
-        <article class="card">
-          <div class="card-top"><h3>Valorant</h3><span class="meta">ranked</span></div>
-          <p class="role">Current rank: Diamond 2</p>
-          <p>Ascendant is next on the roadmap.</p>
-          <div class="tags"><span class="tag">Diamond 2</span></div>
-        </article>
-      </div>
+      <p class="approach">
+        I like understanding how things work, then building what comes next. From secure software to
+        autonomous systems and connected devices, I&rsquo;m drawn to problems that cross boundaries.
+      </p>
     </section>
 
-    <footer id="contact">
-      <div>
-        <h2>Let's build something.</h2>
-        <p><a href="mailto:rdhamsania3@gatech.edu" style="color:#C9C6BD">rdhamsania3@gatech.edu</a></p>
-      </div>
-      <div class="btns">
-        <a class="btn primary" href="#">Résumé</a>
-        <a class="btn" href="https://github.com/ronakd1">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/[you]">LinkedIn</a>
-      </div>
+    <section class="current-work">
+      <p class="section-heading">currently, i&rsquo;m&hellip;</p>
+      <ul class="project-list">
+        <li>
+          <span class="bullet">&bull;</span>
+          <p>building a <a href="#">threat intelligence platform</a> and a <a href="#">security operations center</a> (SOC).</p>
+        </li>
+        <li>
+          <span class="bullet">&bull;</span>
+          <p>working on autonomous software for <a href="#">Georgia Tech HyTech Racing</a>.</p>
+        </li>
+        <li>
+          <span class="bullet">&bull;</span>
+          <p>building <a href="#">Nomi</a>, an iOS health app. I owned the <a href="#">entire backend pipeline</a>.</p>
+        </li>
+        <li>
+          <span class="bullet">&bull;</span>
+          <p>developing custom <a href="#">embedded firmware in C</a> for an <a href="#">nRF52840</a>-based IoT device using <a href="#">Zephyr RTOS</a>, featuring real-time environmental sensing, I2C communication, custom BLE GATT services, low-power operation, and secure over-the-air firmware updates.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="previous-experience">
+      <p class="section-heading">previously, i&hellip;</p>
+      <ul class="project-list">
+        <li>
+          <span class="bullet">&bull;</span>
+          <p>worked on <a href="#">reverse engineering</a> and <a href="#">digital forensics</a> at <a href="#">ManTech International</a>.</p>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="closing-note">
+      <p>Always learning. Always building.</p>
     </footer>
   </main>
-
-  <!-- ================= TERMINAL MODE ================= -->
-  <section class="terminal" aria-label="Terminal view">
-    <div class="term-bar" aria-hidden="true">
-      <span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span>
-    </div>
-    <div class="term-body">
-      <div class="cmd">guest@gt:~$ whoami</div>
-      <div class="out">Ronak Dhamsania — CS @ Georgia Tech · security, infra, autonomy</div>
-
-      <div class="cmd">guest@gt:~$ ls experience/</div>
-      <div class="out">  ManTech          Digital Forensics           Jun–Sep 2026 · reverse engineering</div>
-      <div class="out">  HyTech Racing    Software Engineer           Sep 2026–now · autonomous driving + infra</div>
-
-      <div class="cmd">guest@gt:~$ ls projects/</div>
-      <div class="out">  specter/         threat intel platform (FastAPI, PostgreSQL, Celery/Redis, JWT/RBAC)</div>
-      <div class="out">  nomi/            platform: backend, infra, databases (FastAPI, Hugging Face, CI/CD)</div>
-
-      <div class="cmd">guest@gt:~$ cat certs.txt</div>
-      <div class="out">  Cisco CCNA · CompTIA Security+ · CompTIA Network+</div>
-
-      <div class="cmd">guest@gt:~$ cat stats.txt</div>
-      <div class="out">  geometry_dash   Bloodbath ........ 24%</div>
-      <div class="out">  valorant        Diamond 2</div>
-
-      <div class="cmd">guest@gt:~$ cat contact.txt</div>
-      <div class="out">  rdhamsania3@gatech.edu · github.com/ronakd1 · linkedin.com/in/[you]</div>
-
-      <div style="margin-top:10px"><span class="prompt">guest@gt:~$</span> <span class="blink">▌</span></div>
-    </div>
-  </section>
-
-</div>
-
-<script>
-  // Terminal mode toggle
-  const modeBtn = document.getElementById('modeBtn');
-  modeBtn.addEventListener('click', () => {
-    const on = document.body.classList.toggle('term');
-    modeBtn.textContent = on ? '← normal mode' : '>_ terminal mode';
-    modeBtn.setAttribute('aria-pressed', on);
-  });
-
-  // Tabs
-  const tabs = document.querySelectorAll('.tab');
-  tabs.forEach(tab => tab.addEventListener('click', () => {
-    tabs.forEach(t => {
-      const selected = t === tab;
-      t.setAttribute('aria-selected', selected);
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
-    });
-  }));
-
-  // Fun facts
-  const facts = [
-    'currently 24% through Bloodbath in Geometry Dash',
-    'Valorant rank: Diamond 2',
-    'my code drives a race car (sometimes on purpose)',
-    'CCNA + Security+ + Network+ — yes, I like packets'
-  ];
-  let i = -1;
-  const factEl = document.getElementById('fact');
-  const factBtn = document.getElementById('factBtn');
-  factBtn.addEventListener('click', () => {
-    i = (i + 1) % facts.length;
-    factEl.textContent = facts[i];
-    factBtn.classList.remove('spin'); void factBtn.offsetWidth; factBtn.classList.add('spin');
-  });
-</script>
 </body>
 </html>
