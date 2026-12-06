@@ -4,9 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ronak Dhamsania</title>
+<script>
+  if (localStorage.getItem("theme") === "grey") {
+    document.documentElement.classList.add("grey-mode");
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #f7f1e6;
@@ -14,6 +19,14 @@
     --body: #514135;
     --accent: #945337;
     --muted: #8a7766;
+  }
+
+  html.grey-mode {
+    --bg: #2a2a2a;
+    --ink: #f5ecd0;
+    --body: #e8dcb8;
+    --accent: #ddc98f;
+    --muted: #a69c7a;
   }
 
   * {
@@ -24,16 +37,40 @@
     margin: 0;
     background: var(--bg);
     color: var(--body);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Atkinson Hyperlegible", Calibri, Candara, Segoe, "Segoe UI", Optima, Arial, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--body);
+    background: transparent;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .theme-toggle:hover,
+  .theme-toggle:focus-visible {
+    border-color: var(--accent);
+    color: var(--ink);
   }
 
   .portfolio {
-    max-width: 1032px;
+    max-width: 764px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 60px;
-    padding: 76px 24px 92px;
+    align-items: stretch;
+    text-align: left;
+    gap: 28px;
+    padding: 56px 24px 72px;
   }
 
   /* Intro */
@@ -41,14 +78,20 @@
   .intro {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 16px;
+  }
+
+  .intro-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .social-links {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }
 
   .social-icon {
@@ -58,8 +101,9 @@
     width: 24px;
     height: 24px;
     line-height: 0;
+    color: var(--accent);
     opacity: 0.85;
-    transition: opacity 0.15s ease;
+    transition: opacity 0.15s ease, color 0.2s ease;
   }
 
   .social-icon:hover,
@@ -75,7 +119,7 @@
 
   .name {
     margin: 0;
-    font-size: 54px;
+    font-size: 26px;
     font-weight: 400;
     line-height: 1.2;
     color: var(--ink);
@@ -84,12 +128,19 @@
   .about,
   .approach {
     margin: 0;
-    font-size: 26px;
-    line-height: 1.7;
+    font-size: 17px;
+    line-height: 1.65;
   }
 
   .highlight {
     color: var(--accent);
+  }
+
+  .approach a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-underline-position: from-font;
   }
 
   /* Shared section structure */
@@ -98,8 +149,8 @@
   .previous-experience {
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    font-size: 26px;
+    gap: 12px;
+    font-size: 17px;
   }
 
   .section-heading {
@@ -113,26 +164,26 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 8px;
   }
 
   .project-list li {
     display: flex;
     align-items: flex-start;
-    gap: 18px;
+    gap: 12px;
   }
 
   .project-list .bullet {
     flex-shrink: 0;
-    width: 16px;
+    width: 12px;
     color: var(--accent);
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
   .project-list p {
     margin: 0;
     flex: 1;
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
   .project-list a {
@@ -142,58 +193,52 @@
     text-underline-position: from-font;
   }
 
-  /* Closing note */
-
-  .closing-note p {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
   /* Responsive */
 
   @media (max-width: 720px) {
     .portfolio {
-      padding: 48px 20px 64px;
-      gap: 44px;
+      padding: 40px 20px 56px;
+      gap: 24px;
     }
 
     .name {
-      font-size: 38px;
+      font-size: 30px;
     }
 
     .about,
     .approach,
     .current-work,
     .previous-experience {
-      font-size: 19px;
+      font-size: 16px;
     }
   }
 </style>
 </head>
 <body>
+  <button type="button" class="theme-toggle" id="theme-toggle">grey mode</button>
   <main class="portfolio">
     <section class="intro">
+      <div class="intro-header">
       <div class="social-links">
         <a class="social-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 0C5.37 0 0 5.37 0 12C0 17.31 3.435 21.795 8.205 23.385C8.805 23.49 9.03 23.13 9.03 22.815C9.03 22.53 9.015 21.585 9.015 20.58C6 21.135 5.22 19.845 4.98 19.17C4.845 18.825 4.26 17.76 3.75 17.475C3.33 17.25 2.73 16.695 3.735 16.68C4.68 16.665 5.355 17.55 5.58 17.91C6.66 19.725 8.385 19.215 9.075 18.9C9.18 18.12 9.495 17.595 9.84 17.295C7.17 16.995 4.38 15.96 4.38 11.37C4.38 10.065 4.845 8.985 5.61 8.145C5.49 7.845 5.07 6.615 5.73 4.965C5.73 4.965 6.735 4.65 9.03 6.195C9.99 5.925 11.01 5.79 12.03 5.79C13.05 5.79 14.07 5.925 15.03 6.195C17.325 4.635 18.33 4.965 18.33 4.965C18.99 6.615 18.57 7.845 18.45 8.145C19.215 8.985 19.68 10.05 19.68 11.37C19.68 15.975 16.875 16.995 14.205 17.295C14.64 17.67 15.015 18.39 15.015 19.515C15.015 21.12 15 22.41 15 22.815C15 23.13 15.225 23.505 15.825 23.385C18.2076 22.5814 20.278 21.0505 21.7446 19.008C23.2112 16.9656 24 14.5145 24 12C24 5.37 18.63 0 12 0Z" fill="#945337"/>
+            <path d="M12 0C5.37 0 0 5.37 0 12C0 17.31 3.435 21.795 8.205 23.385C8.805 23.49 9.03 23.13 9.03 22.815C9.03 22.53 9.015 21.585 9.015 20.58C6 21.135 5.22 19.845 4.98 19.17C4.845 18.825 4.26 17.76 3.75 17.475C3.33 17.25 2.73 16.695 3.735 16.68C4.68 16.665 5.355 17.55 5.58 17.91C6.66 19.725 8.385 19.215 9.075 18.9C9.18 18.12 9.495 17.595 9.84 17.295C7.17 16.995 4.38 15.96 4.38 11.37C4.38 10.065 4.845 8.985 5.61 8.145C5.49 7.845 5.07 6.615 5.73 4.965C5.73 4.965 6.735 4.65 9.03 6.195C9.99 5.925 11.01 5.79 12.03 5.79C13.05 5.79 14.07 5.925 15.03 6.195C17.325 4.635 18.33 4.965 18.33 4.965C18.99 6.615 18.57 7.845 18.45 8.145C19.215 8.985 19.68 10.05 19.68 11.37C19.68 15.975 16.875 16.995 14.205 17.295C14.64 17.67 15.015 18.39 15.015 19.515C15.015 21.12 15 22.41 15 22.815C15 23.13 15.225 23.505 15.825 23.385C18.2076 22.5814 20.278 21.0505 21.7446 19.008C23.2112 16.9656 24 14.5145 24 12C24 5.37 18.63 0 12 0Z" fill="currentColor"/>
           </svg>
         </a>
         <a class="social-icon" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 1.719C0 0.7695 0.789 0 1.7625 0H22.2375C23.211 0 24 0.7695 24 1.719V22.281C24 23.2305 23.211 24 22.2375 24H1.7625C0.789 24 0 23.2305 0 22.281V1.719ZM7.4145 20.091V9.2535H3.813V20.091H7.4145ZM5.6145 7.773C6.87 7.773 7.6515 6.942 7.6515 5.901C7.629 4.8375 6.8715 4.029 5.6385 4.029C4.4055 4.029 3.6 4.839 3.6 5.901C3.6 6.942 4.3815 7.773 5.5905 7.773H5.6145ZM12.9765 20.091V14.0385C12.9765 13.7145 13.0005 13.3905 13.0965 13.1595C13.356 12.513 13.9485 11.8425 14.9445 11.8425C16.248 11.8425 16.7685 12.8355 16.7685 14.2935V20.091H20.37V13.875C20.37 10.545 18.594 8.997 16.224 8.997C14.313 8.997 13.4565 10.047 12.9765 10.7865V10.824H12.9525L12.9765 10.7865V9.2535H9.3765C9.4215 10.2705 9.3765 20.091 9.3765 20.091H12.9765Z" fill="#945337"/>
+            <path d="M0 1.719C0 0.7695 0.789 0 1.7625 0H22.2375C23.211 0 24 0.7695 24 1.719V22.281C24 23.2305 23.211 24 22.2375 24H1.7625C0.789 24 0 23.2305 0 22.281V1.719ZM7.4145 20.091V9.2535H3.813V20.091H7.4145ZM5.6145 7.773C6.87 7.773 7.6515 6.942 7.6515 5.901C7.629 4.8375 6.8715 4.029 5.6385 4.029C4.4055 4.029 3.6 4.839 3.6 5.901C3.6 6.942 4.3815 7.773 5.5905 7.773H5.6145ZM12.9765 20.091V14.0385C12.9765 13.7145 13.0005 13.3905 13.0965 13.1595C13.356 12.513 13.9485 11.8425 14.9445 11.8425C16.248 11.8425 16.7685 12.8355 16.7685 14.2935V20.091H20.37V13.875C20.37 10.545 18.594 8.997 16.224 8.997C14.313 8.997 13.4565 10.047 12.9765 10.7865V10.824H12.9525L12.9765 10.7865V9.2535H9.3765C9.4215 10.2705 9.3765 20.091 9.3765 20.091H12.9765Z" fill="currentColor"/>
           </svg>
         </a>
-        <a class="social-icon" href="mailto:you@example.com" aria-label="Email">
+        <a class="social-icon" href="mailto:rdhamsania3@gatech.edu" aria-label="Email">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 6C0 5.20435 0.316071 4.44129 0.87868 3.87868C1.44129 3.31607 2.20435 3 3 3H21C21.7956 3 22.5587 3.31607 23.1213 3.87868C23.6839 4.44129 24 5.20435 24 6V18C24 18.7956 23.6839 19.5587 23.1213 20.1213C22.5587 20.6839 21.7956 21 21 21H3C2.20435 21 1.44129 20.6839 0.87868 20.1213C0.316071 19.5587 0 18.7956 0 18V6ZM3 4.5C2.60218 4.5 2.22064 4.65804 1.93934 4.93934C1.65804 5.22064 1.5 5.60218 1.5 6V6.3255L12 12.6255L22.5 6.3255V6C22.5 5.60218 22.342 5.22064 22.0607 4.93934C21.7794 4.65804 21.3978 4.5 21 4.5H3ZM22.5 8.0745L15.438 12.312L22.5 16.6575V8.0745ZM22.449 18.3885L13.989 13.182L12 14.3745L10.011 13.182L1.551 18.387C1.63624 18.7062 1.82447 18.9883 2.08648 19.1896C2.34849 19.3908 2.66962 19.5 3 19.5H21C21.3302 19.5 21.6512 19.3911 21.9131 19.1902C22.1751 18.9892 22.3635 18.7074 22.449 18.3885ZM1.5 16.6575L8.562 12.312L1.5 8.0745V16.6575Z" fill="#945337"/>
+            <path d="M0 6C0 5.20435 0.316071 4.44129 0.87868 3.87868C1.44129 3.31607 2.20435 3 3 3H21C21.7956 3 22.5587 3.31607 23.1213 3.87868C23.6839 4.44129 24 5.20435 24 6V18C24 18.7956 23.6839 19.5587 23.1213 20.1213C22.5587 20.6839 21.7956 21 21 21H3C2.20435 21 1.44129 20.6839 0.87868 20.1213C0.316071 19.5587 0 18.7956 0 18V6ZM3 4.5C2.60218 4.5 2.22064 4.65804 1.93934 4.93934C1.65804 5.22064 1.5 5.60218 1.5 6V6.3255L12 12.6255L22.5 6.3255V6C22.5 5.60218 22.342 5.22064 22.0607 4.93934C21.7794 4.65804 21.3978 4.5 21 4.5H3ZM22.5 8.0745L15.438 12.312L22.5 16.6575V8.0745ZM22.449 18.3885L13.989 13.182L12 14.3745L10.011 13.182L1.551 18.387C1.63624 18.7062 1.82447 18.9883 2.08648 19.1896C2.34849 19.3908 2.66962 19.5 3 19.5H21C21.3302 19.5 21.6512 19.3911 21.9131 19.1902C22.1751 18.9892 22.3635 18.7074 22.449 18.3885ZM1.5 16.6575L8.562 12.312L1.5 8.0745V16.6575Z" fill="currentColor"/>
           </svg>
         </a>
       </div>
 
-      <h1 class="name">Ronak Dhamsania</h1>
+      <h1 class="name">ronak dhamsania</h1>
+      </div>
 
       <p class="about">
         I&rsquo;m a computer science major interested in
@@ -205,6 +250,12 @@
       <p class="approach">
         I like understanding how things work, then building what comes next. From secure software to
         autonomous systems and connected devices, I&rsquo;m drawn to problems that cross boundaries.
+        If I&rsquo;m not solving problems, I&rsquo;m probably doing side quests, playing Geometry Dash, or 5 stacking Valorant with my friends.
+      </p>
+
+      <p class="approach">
+        I&rsquo;m always up to meeting new people. If you want to chat, please reach out at
+        <a href="mailto:rdhamsania3@gatech.edu">rdhamsania3@gatech.edu</a>.
       </p>
     </section>
 
@@ -240,9 +291,23 @@
       </ul>
     </section>
 
-    <footer class="closing-note">
-      <p>Always learning. Always building.</p>
-    </footer>
   </main>
+
+  <script>
+    var toggleBtn = document.getElementById("theme-toggle");
+
+    function syncLabel() {
+      var isGrey = document.documentElement.classList.contains("grey-mode");
+      toggleBtn.textContent = isGrey ? "color mode" : "grey mode";
+    }
+
+    toggleBtn.addEventListener("click", function () {
+      var isGrey = document.documentElement.classList.toggle("grey-mode");
+      localStorage.setItem("theme", isGrey ? "grey" : "light");
+      syncLabel();
+    });
+
+    syncLabel();
+  </script>
 </body>
 </html>
